@@ -2,10 +2,33 @@
 build/
 *.class
 *.war
+webapp/WEB-INF/classes/
 
-# IDE 临时文件
+# IDE 配置
+.idea/
+*.iml
+.project
+.classpath
+.settings/
+
+# 运行产物（Smart Tomcat catalina base）
+conf/
+logs/
+work/
+.smarttomcat/
+temp/
+webapps/
 *.log
 .~*
+
+# 前期实验报告（不属于课程设计提交物）
+docs/实验*.docx
+
+# 本地配置与密钥
+*.properties.local
+config/local*
+*.key
+*.pem
 
 # 系统文件
 Thumbs.db
