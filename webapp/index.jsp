@@ -127,10 +127,8 @@
         <div class="alert alert-error">数据库连接异常：<%= request.getAttribute("dbError") %></div>
     <% } %>
 
-    <!-- 欢迎横幅 -->
     <div class="hero">
         <h2><%= greeting %>，<%= userName %></h2>
-        <p>这是店铺当前的经营概览。库存、收支与单据状态都在下方汇总，库存不足的商品会优先提示。</p>
         <div class="hero-tags">
             <span class="hero-tag">商品 <b><%= goodsCount %></b> 款</span>
             <span class="hero-tag">供应商 <b><%= supplierCount %></b> 家</span>
@@ -140,7 +138,6 @@
         </div>
     </div>
 
-    <!-- 核心指标 -->
     <div class="stat-grid">
         <div class="stat-card">
             <div class="stat-icon">
@@ -153,7 +150,6 @@
             </div>
             <div class="label">商品总数</div>
             <div class="value"><%= goodsCount %></div>
-            <div class="stat-foot">覆盖 <%= categoryCount %> 个商品分类</div>
         </div>
 
         <div class="stat-card income">
@@ -166,7 +162,6 @@
             </div>
             <div class="label">本月总收入</div>
             <div class="value">￥<%= monthIncome %></div>
-            <div class="stat-foot">销售出库自动计入</div>
         </div>
 
         <div class="stat-card expense">
@@ -179,7 +174,6 @@
             </div>
             <div class="label">本月总支出</div>
             <div class="value">￥<%= monthExpense %></div>
-            <div class="stat-foot">采购入库与手动支出</div>
         </div>
 
         <div class="stat-card warn">
@@ -193,16 +187,13 @@
             </div>
             <div class="label">库存预警</div>
             <div class="value"><%= warnCount %></div>
-            <div class="stat-foot">库存已低于预警值</div>
         </div>
     </div>
 
-    <!-- 主体区域 -->
     <div class="dash-grid">
 
         <div class="dash-col">
 
-            <!-- 收支对比 -->
             <div class="card">
                 <div class="card-title">
                     <span>本月收支对比</span>
@@ -231,7 +222,6 @@
                 </div>
             </div>
 
-            <!-- 库存预警 -->
             <div class="card">
                 <div class="card-title">
                     <span>库存预警商品</span>
@@ -239,7 +229,7 @@
                 </div>
 
                 <% if (warnGoods.isEmpty()) { %>
-                    <div class="empty">当前没有库存不足的商品，库存状态良好。</div>
+                    <div class="empty">暂无库存预警商品</div>
                 <% } else { %>
                     <table class="table">
                         <thead>
@@ -269,7 +259,6 @@
 
         <div class="dash-col">
 
-            <!-- 库存健康度 -->
             <div class="card">
                 <div class="card-title">库存健康度</div>
                 <div class="donut-wrap">
@@ -298,7 +287,6 @@
                 </div>
             </div>
 
-            <!-- 最近流水 -->
             <div class="card">
                 <div class="card-title">
                     <span>最近收支</span>
@@ -306,7 +294,7 @@
                 </div>
 
                 <% if (recentFinance.isEmpty()) { %>
-                    <div class="empty">暂无收支记录。</div>
+                    <div class="empty">暂无收支记录</div>
                 <% } else { %>
                     <div class="recent-list">
                         <% for (Map<String, Object> row : recentFinance) {
@@ -332,7 +320,6 @@
         </div>
     </div>
 
-    <!-- 快捷入口 -->
     <div class="card" style="margin-top: 18px;">
         <div class="card-title">快捷操作</div>
         <div class="quick-grid">
@@ -345,7 +332,6 @@
                     </svg>
                 </span>
                 <strong>商品档案</strong>
-                <span>新增、修改、分页查询商品</span>
             </a>
             <a class="quick-item" href="${pageContext.request.contextPath}/stockIn?action=toAdd">
                 <span class="quick-icon">
@@ -357,7 +343,6 @@
                     </svg>
                 </span>
                 <strong>采购入库</strong>
-                <span>选择供应商与多款商品入库</span>
             </a>
             <a class="quick-item" href="${pageContext.request.contextPath}/stockOut?action=toAdd">
                 <span class="quick-icon">
@@ -369,7 +354,6 @@
                     </svg>
                 </span>
                 <strong>销售 / 报损出库</strong>
-                <span>扣减库存并自动记账</span>
             </a>
             <a class="quick-item" href="${pageContext.request.contextPath}/finance?action=list">
                 <span class="quick-icon">
@@ -380,7 +364,6 @@
                     </svg>
                 </span>
                 <strong>收支记账</strong>
-                <span>查看流水、录入房租水电</span>
             </a>
             <a class="quick-item" href="${pageContext.request.contextPath}/report?action=profit">
                 <span class="quick-icon">
@@ -393,7 +376,6 @@
                     </svg>
                 </span>
                 <strong>收支利润报表</strong>
-                <span>按日期统计收入支出利润</span>
             </a>
             <a class="quick-item" href="${pageContext.request.contextPath}/report?action=stock">
                 <span class="quick-icon">
@@ -404,7 +386,6 @@
                     </svg>
                 </span>
                 <strong>出入库台账</strong>
-                <span>查询时间段出入库明细</span>
             </a>
         </div>
     </div>

@@ -61,13 +61,12 @@
 <%@ include file="/WEB-INF/common/nav.jsp" %>
 
 <div class="container">
-    <div class="page-title">商品档案管理 <small>商品信息维护 · 实时库存 · 库存预警</small></div>
+    <div class="page-title">商品档案管理</div>
 
     <% if (msg != null) { %>
         <div class="alert alert-success"><%= esc(msg) %></div>
     <% } %>
 
-    <!-- 新增 / 修改表单 -->
     <div class="card">
         <div class="card-title" id="formTitle">新增商品</div>
         <form action="${pageContext.request.contextPath}/goods" method="post" id="goodsForm">
@@ -89,7 +88,7 @@
                 </div>
                 <div class="form-group">
                     <label>规格</label>
-                    <input type="text" name="spec" id="goodsSpec" maxlength="100" placeholder="如：500ml/瓶">
+                    <input type="text" name="spec" id="goodsSpec" maxlength="100">
                 </div>
                 <div class="form-group">
                     <label>进价（元）</label>
@@ -115,13 +114,12 @@
         </form>
     </div>
 
-    <!-- 查询条件 -->
     <div class="card">
         <form class="inline-form" action="${pageContext.request.contextPath}/goods" method="get">
             <input type="hidden" name="action" value="list">
             <div class="form-group">
                 <label>商品名称</label>
-                <input type="text" name="keyword" value="<%= esc(keyword) %>" placeholder="输入名称模糊查询">
+                <input type="text" name="keyword" value="<%= esc(keyword) %>">
             </div>
             <div class="form-group">
                 <label>所属分类</label>
@@ -139,15 +137,13 @@
         </form>
     </div>
 
-    <!-- 商品列表 -->
     <div class="card">
         <div class="card-title">
             <span>商品列表（共 <%= total %> 条，当前第 <%= pageNo %> / <%= totalPage %> 页）</span>
-            <span class="muted" style="font-size:12.5px;font-weight:400;">库存 ≤ 预警值的商品以红色标记</span>
         </div>
 
         <% if (goodsList.isEmpty()) { %>
-            <div class="empty">没有查询到符合条件的商品。</div>
+            <div class="empty">暂无商品</div>
         <% } else { %>
             <table class="table">
                 <thead>
@@ -202,7 +198,6 @@
                 </tbody>
             </table>
 
-            <!-- 分页 -->
             <div class="pagination">
                 <% if (pageNo > 1) { %>
                     <a href="${pageContext.request.contextPath}/goods?<%= baseParams %>&page=<%= pageNo - 1 %>">上一页</a>

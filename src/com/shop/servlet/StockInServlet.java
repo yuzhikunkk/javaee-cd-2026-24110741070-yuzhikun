@@ -262,7 +262,7 @@ public class StockInServlet extends HttpServlet {
             }
 
             conn.commit();
-            flash(request, "入库成功，单号：" + inNo + "，金额：" + totalAmount + " 元");
+            flash(request, "入库成功，单号：" + inNo);
             response.sendRedirect(request.getContextPath() + "/stockIn?action=list");
 
         } catch (Exception e) {

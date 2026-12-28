@@ -40,7 +40,6 @@
 <div class="container">
     <div class="page-title">
         入库单管理
-        <small>采购入库单列表与单据明细</small>
     </div>
 
     <% if (msg != null) { %>
@@ -52,7 +51,6 @@
         <a class="btn" href="${pageContext.request.contextPath}/stockIn?action=list">刷新列表</a>
     </div>
 
-    <!-- 单据明细 -->
     <% if (detail != null) { %>
         <div class="detail-box">
             <div class="card-title">
@@ -66,7 +64,7 @@
                 <span>备注：<%= detail.getRemark() == null || detail.getRemark().isEmpty() ? "-" : esc(detail.getRemark()) %></span>
             </div>
             <% if (detailItems.isEmpty()) { %>
-                <div class="empty">该单据没有明细记录。</div>
+                <div class="empty">暂无明细</div>
             <% } else { %>
                 <table class="table">
                     <thead>
@@ -95,12 +93,11 @@
         </div>
     <% } %>
 
-    <!-- 入库单列表 -->
     <div class="card">
         <div class="card-title">入库单列表（共 <%= stockInList.size() %> 张）</div>
 
         <% if (stockInList.isEmpty()) { %>
-            <div class="empty">暂无入库单，点击上方"新建入库单"开始采购入库。</div>
+            <div class="empty">暂无入库单</div>
         <% } else { %>
             <table class="table">
                 <thead>

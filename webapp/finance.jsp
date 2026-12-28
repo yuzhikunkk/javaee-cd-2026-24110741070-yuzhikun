@@ -46,13 +46,12 @@
 <%@ include file="/WEB-INF/common/nav.jsp" %>
 
 <div class="container">
-    <div class="page-title">收支记账 <small>收支流水台账 · 手动录入房租水电等杂项</small></div>
+    <div class="page-title">收支记账</div>
 
     <% if (msg != null) { %>
         <div class="alert alert-success"><%= esc(msg) %></div>
     <% } %>
 
-    <!-- 查询条件 -->
     <div class="card">
         <div class="card-title">流水查询</div>
         <form class="inline-form" action="${pageContext.request.contextPath}/finance" method="get">
@@ -78,7 +77,6 @@
         </form>
     </div>
 
-    <!-- 汇总 -->
     <div class="stat-grid">
         <div class="stat-card income">
             <div class="label">收入合计</div>
@@ -96,9 +94,8 @@
         </div>
     </div>
 
-    <!-- 手动录入 -->
     <div class="card">
-        <div class="card-title">手动新增收支 <span class="muted" style="font-size:12.5px;font-weight:400;">不关联库存，用于房租、水电、其他杂项</span></div>
+        <div class="card-title">手动新增收支</div>
         <form action="${pageContext.request.contextPath}/finance" method="post">
             <input type="hidden" name="action" value="add">
             <div class="form-grid">
@@ -125,7 +122,7 @@
                 </div>
                 <div class="form-group">
                     <label>备注</label>
-                    <input type="text" name="remark" maxlength="200" placeholder="选填说明">
+                    <input type="text" name="remark" maxlength="200">
                 </div>
             </div>
             <div class="form-actions">
@@ -134,12 +131,11 @@
         </form>
     </div>
 
-    <!-- 流水列表 -->
     <div class="card">
         <div class="card-title">收支流水台账（共 <%= financeList.size() %> 条）</div>
 
         <% if (financeList.isEmpty()) { %>
-            <div class="empty">当前条件下没有收支记录。</div>
+            <div class="empty">暂无收支记录</div>
         <% } else { %>
             <table class="table">
                 <thead>

@@ -54,9 +54,8 @@
 <%@ include file="/WEB-INF/common/nav.jsp" %>
 
 <div class="container">
-    <div class="page-title">报表统计 <small>收支利润报表 · 出入库台账报表</small></div>
+    <div class="page-title">报表统计</div>
 
-    <!-- 报表切换 -->
     <div class="card" style="padding:12px 20px;">
         <div class="form-actions" style="margin:0;">
             <a class="btn <%= "profit".equals(reportType) ? "btn-primary" : "" %>"
@@ -66,7 +65,6 @@
         </div>
     </div>
 
-    <!-- 日期条件 -->
     <div class="card">
         <form class="inline-form" action="${pageContext.request.contextPath}/report" method="get">
             <input type="hidden" name="action" value="<%= reportType %>">
@@ -84,7 +82,6 @@
 
     <% if ("profit".equals(reportType)) { %>
 
-        <!-- 收支利润报表 -->
         <div class="stat-grid">
             <div class="stat-card income">
                 <div class="label">总收入</div>
@@ -105,7 +102,7 @@
         <div class="card">
             <div class="card-title">收支分类汇总（<%= esc(startDate) %> 至 <%= esc(endDate) %>）</div>
             <% if (summaryList.isEmpty()) { %>
-                <div class="empty">该时间段内没有收支记录。</div>
+                <div class="empty">暂无收支记录</div>
             <% } else { %>
                 <table class="table">
                     <thead>
@@ -138,7 +135,6 @@
 
     <% } else { %>
 
-        <!-- 出入库台账 -->
         <div class="stat-grid">
             <div class="stat-card income">
                 <div class="label">入库金额合计</div>
@@ -157,7 +153,7 @@
         <div class="card">
             <div class="card-title">入库明细（<%= esc(startDate) %> 至 <%= esc(endDate) %>，共 <%= inList.size() %> 条）</div>
             <% if (inList.isEmpty()) { %>
-                <div class="empty">该时间段内没有入库记录。</div>
+                <div class="empty">暂无入库记录</div>
             <% } else { %>
                 <table class="table">
                     <thead>
@@ -194,7 +190,7 @@
         <div class="card">
             <div class="card-title">出库明细（<%= esc(startDate) %> 至 <%= esc(endDate) %>，共 <%= outList.size() %> 条）</div>
             <% if (outList.isEmpty()) { %>
-                <div class="empty">该时间段内没有出库记录。</div>
+                <div class="empty">暂无出库记录</div>
             <% } else { %>
                 <table class="table">
                     <thead>

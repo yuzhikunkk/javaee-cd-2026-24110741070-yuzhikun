@@ -103,7 +103,7 @@ public class CategoryServlet extends HttpServlet {
             ps.setString(2, remark);
             ps.executeUpdate();
         }
-        flash(request, "分类【" + name + "】新增成功");
+        flash(request, "新增成功");
         response.sendRedirect(request.getContextPath() + "/category?action=list");
     }
 
@@ -127,7 +127,7 @@ public class CategoryServlet extends HttpServlet {
             ps.setInt(3, id);
             ps.executeUpdate();
         }
-        flash(request, "分类修改成功");
+        flash(request, "修改成功");
         response.sendRedirect(request.getContextPath() + "/category?action=list");
     }
 
@@ -155,7 +155,7 @@ public class CategoryServlet extends HttpServlet {
             ps.setInt(1, id);
             ps.executeUpdate();
         }
-        flash(request, "分类删除成功");
+        flash(request, "删除成功");
         response.sendRedirect(request.getContextPath() + "/category?action=list");
     }
 

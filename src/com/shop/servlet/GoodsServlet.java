@@ -180,7 +180,7 @@ public class GoodsServlet extends HttpServlet {
             ps.setInt(7, parseInt(request.getParameter("warnStock"), 0));
             ps.executeUpdate();
         }
-        flash(request, "商品【" + name + "】新增成功");
+        flash(request, "新增成功");
         response.sendRedirect(request.getContextPath() + "/goods?action=list");
     }
 
@@ -208,7 +208,7 @@ public class GoodsServlet extends HttpServlet {
             ps.setInt(8, id);
             ps.executeUpdate();
         }
-        flash(request, "商品修改成功");
+        flash(request, "修改成功");
         response.sendRedirect(request.getContextPath() + "/goods?action=list");
     }
 
@@ -239,7 +239,7 @@ public class GoodsServlet extends HttpServlet {
             ps.setInt(1, id);
             ps.executeUpdate();
         }
-        flash(request, "商品删除成功");
+        flash(request, "删除成功");
         response.sendRedirect(request.getContextPath() + "/goods?action=list");
     }
 

@@ -1,9 +1,4 @@
 <%@ page pageEncoding="UTF-8" %>
-<%--
-    公共布局头部：左侧导航栏 + 顶部工具栏（非登录页面使用）
-    使用方式：<%@ include file="/WEB-INF/common/nav.jsp" %>
-    页面结尾需配合 include footer.jsp 闭合布局
---%>
 <%
     com.shop.entity.User navUser = (com.shop.entity.User) session.getAttribute("loginUser");
     String ctxPath = request.getContextPath();
@@ -45,7 +40,6 @@
             </div>
             <div class="brand-text">
                 店铺管理系统
-                <small>SHOP MANAGER</small>
             </div>
         </div>
 
@@ -157,8 +151,7 @@
                 </svg>
             </button>
             <div>
-                <div class="topbar-title">经营管理控制台</div>
-                <div class="topbar-sub">收支 · 库存 · 报表 一体化管理</div>
+                <div class="topbar-title">店铺管理系统</div>
             </div>
             <div class="topbar-right">
                 <span class="chip">

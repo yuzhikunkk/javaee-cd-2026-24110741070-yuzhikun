@@ -275,7 +275,7 @@ public class StockOutServlet extends HttpServlet {
             }
 
             conn.commit();
-            flash(request, outType + "成功，单号：" + outNo + "，金额：" + totalAmount + " 元");
+            flash(request, "出库成功，单号：" + outNo);
             response.sendRedirect(request.getContextPath() + "/stockOut?action=list");
 
         } catch (IllegalStateException e) {

@@ -40,7 +40,6 @@
 <div class="container">
     <div class="page-title">
         出库单管理
-        <small>销售出库 / 报损出库单据与明细</small>
     </div>
 
     <% if (msg != null) { %>
@@ -52,7 +51,6 @@
         <a class="btn" href="${pageContext.request.contextPath}/stockOut?action=list">刷新列表</a>
     </div>
 
-    <!-- 单据明细 -->
     <% if (detail != null) { %>
         <div class="detail-box">
             <div class="card-title">
@@ -66,7 +64,7 @@
                 <span>备注：<%= detail.getRemark() == null || detail.getRemark().isEmpty() ? "-" : esc(detail.getRemark()) %></span>
             </div>
             <% if (detailItems.isEmpty()) { %>
-                <div class="empty">该单据没有明细记录。</div>
+                <div class="empty">暂无明细</div>
             <% } else { %>
                 <table class="table">
                     <thead>
@@ -95,12 +93,11 @@
         </div>
     <% } %>
 
-    <!-- 出库单列表 -->
     <div class="card">
         <div class="card-title">出库单列表（共 <%= stockOutList.size() %> 张）</div>
 
         <% if (stockOutList.isEmpty()) { %>
-            <div class="empty">暂无出库单，点击上方"新建出库单"开始销售或报损出库。</div>
+            <div class="empty">暂无出库单</div>
         <% } else { %>
             <table class="table">
                 <thead>

@@ -116,7 +116,7 @@ public class SupplierServlet extends HttpServlet {
             ps.setString(5, trim(request.getParameter("remark")));
             ps.executeUpdate();
         }
-        flash(request, "供应商【" + name + "】新增成功");
+        flash(request, "新增成功");
         response.sendRedirect(request.getContextPath() + "/supplier?action=list");
     }
 
@@ -141,7 +141,7 @@ public class SupplierServlet extends HttpServlet {
             ps.setInt(6, id);
             ps.executeUpdate();
         }
-        flash(request, "供应商修改成功");
+        flash(request, "修改成功");
         response.sendRedirect(request.getContextPath() + "/supplier?action=list");
     }
 
@@ -169,7 +169,7 @@ public class SupplierServlet extends HttpServlet {
             ps.setInt(1, id);
             ps.executeUpdate();
         }
-        flash(request, "供应商删除成功");
+        flash(request, "删除成功");
         response.sendRedirect(request.getContextPath() + "/supplier?action=list");
     }
 

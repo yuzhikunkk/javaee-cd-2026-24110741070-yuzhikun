@@ -17,7 +17,7 @@
                     detail = exception.getMessage();
                 } else {
                     Object statusCode = request.getAttribute("javax.servlet.error.status_code");
-                    detail = statusCode == null ? "页面不存在或系统繁忙，请稍后重试。" : "请求的资源不存在（HTTP " + statusCode + "）。";
+                    detail = statusCode == null ? "页面不存在或请求出错。" : "资源不存在（HTTP " + statusCode + "）。";
                 }
             %>
             <%= detail %>

@@ -31,7 +31,7 @@
 <%@ include file="/WEB-INF/common/nav.jsp" %>
 
 <div class="container">
-    <div class="page-title">新建出库单 <small>销售出库自动记收入，报损出库只扣库存</small></div>
+    <div class="page-title">新建出库单</div>
 
     <% if (msg != null) { %>
         <div class="alert alert-error"><%= esc(msg) %></div>
@@ -39,8 +39,7 @@
 
     <% if (goodsList.isEmpty()) { %>
         <div class="alert alert-warn">
-            暂无商品数据，请先到
-            <a href="${pageContext.request.contextPath}/goods?action=list">商品档案</a> 维护商品。
+            请先维护 <a href="${pageContext.request.contextPath}/goods?action=list">商品档案</a>
         </div>
     <% } %>
 
@@ -53,13 +52,13 @@
                 <div class="form-group">
                     <label>出库类型 <span class="warn-text">*</span></label>
                     <select name="outType" id="outType" onchange="onTypeChange()">
-                        <option value="销售出库">销售出库（生成收入）</option>
-                        <option value="报损出库">报损出库（不产生收支）</option>
+                        <option value="销售出库">销售出库</option>
+                        <option value="报损出库">报损出库</option>
                     </select>
                 </div>
                 <div class="form-group">
                     <label>备注</label>
-                    <input type="text" name="remark" maxlength="200" placeholder="选填，如：门店零售 / 过期报损">
+                    <input type="text" name="remark" maxlength="200">
                 </div>
             </div>
         </div>
@@ -131,7 +130,6 @@ function onGoodsChange(select) {
 }
 
 function onTypeChange() {
-    // 切换类型后，重新按售价 / 进价填充所有已选商品单价
     document.querySelectorAll('#itemBody tr').forEach(function (tr) {
         var select = tr.querySelector('select[name="goodsId"]');
         if (select.value !== '0') {
@@ -164,7 +162,7 @@ function removeRow(btn) {
 function checkForm() {
     var rows = document.querySelectorAll('#itemBody tr');
     if (rows.length === 0) {
-        alert('请至少添加一款出库商品');
+        alert('请添加出库商品');
         return false;
     }
     var valid = false;
@@ -176,7 +174,7 @@ function checkForm() {
         }
     });
     if (!valid) {
-        alert('请选择商品并填写大于 0 的数量');
+        alert('请选择商品并填写数量');
         return false;
     }
     return true;

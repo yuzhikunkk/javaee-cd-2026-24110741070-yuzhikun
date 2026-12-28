@@ -1298,7 +1298,7 @@ input::placeholder {
     line-height: 1.4;
     font-weight: 700;
     letter-spacing: -0.4px;
-    margin: auto 0 12px;
+    margin: auto 0;
 }
 
 .auth-left p {

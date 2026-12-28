@@ -1,7 +1,6 @@
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ page import="java.util.*, java.text.SimpleDateFormat, com.shop.entity.GoodsCategory" %>
 <%!
-    /** HTML 转义，避免特殊字符破坏页面结构 */
     private String esc(String s) {
         if (s == null) {
             return "";
@@ -33,13 +32,12 @@
 <%@ include file="/WEB-INF/common/nav.jsp" %>
 
 <div class="container">
-    <div class="page-title">商品分类管理 <small>维护商品所属分类</small></div>
+    <div class="page-title">商品分类管理</div>
 
     <% if (msg != null) { %>
         <div class="alert alert-success"><%= esc(msg) %></div>
     <% } %>
 
-    <!-- 新增 / 修改表单 -->
     <div class="card">
         <div class="card-title" id="formTitle">新增分类</div>
         <form action="${pageContext.request.contextPath}/category" method="post" id="categoryForm">
@@ -62,13 +60,12 @@
         </form>
     </div>
 
-    <!-- 分类列表 -->
     <div class="card">
         <div class="card-title">
             <span>分类列表（共 <%= categoryList.size() %> 个）</span>
         </div>
         <% if (categoryList.isEmpty()) { %>
-            <div class="empty">暂无分类数据，请先新增商品分类。</div>
+            <div class="empty">暂无分类</div>
         <% } else { %>
             <table class="table">
                 <thead>

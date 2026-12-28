@@ -36,7 +36,7 @@
 <%@ include file="/WEB-INF/common/nav.jsp" %>
 
 <div class="container">
-    <div class="page-title">新建采购入库单 <small>入库后自动增加库存并生成采购支出</small></div>
+    <div class="page-title">新建采购入库单</div>
 
     <% if (msg != null) { %>
         <div class="alert alert-error"><%= esc(msg) %></div>
@@ -44,9 +44,8 @@
 
     <% if (supplierList.isEmpty() || goodsList.isEmpty()) { %>
         <div class="alert alert-warn">
-            请先维护
-            <a href="${pageContext.request.contextPath}/supplier?action=list">供应商</a> 和
-            <a href="${pageContext.request.contextPath}/goods?action=list">商品档案</a>，再进行采购入库。
+            请先维护 <a href="${pageContext.request.contextPath}/supplier?action=list">供应商</a> 与
+            <a href="${pageContext.request.contextPath}/goods?action=list">商品档案</a>
         </div>
     <% } %>
 
@@ -67,7 +66,7 @@
                 </div>
                 <div class="form-group">
                     <label>备注</label>
-                    <input type="text" name="remark" maxlength="200" placeholder="选填，如：月初备货">
+                    <input type="text" name="remark" maxlength="200">
                 </div>
             </div>
         </div>
@@ -157,7 +156,7 @@ function removeRow(btn) {
 function checkForm() {
     var rows = document.querySelectorAll('#itemBody tr');
     if (rows.length === 0) {
-        alert('请至少添加一款入库商品');
+        alert('请添加入库商品');
         return false;
     }
     var valid = false;
@@ -169,13 +168,12 @@ function checkForm() {
         }
     });
     if (!valid) {
-        alert('请选择商品并填写大于 0 的数量');
+        alert('请选择商品并填写数量');
         return false;
     }
     return true;
 }
 
-// 页面加载默认添加一行
 addRow();
 </script>
 <%@ include file="/WEB-INF/common/footer.jsp" %>

@@ -36,13 +36,12 @@
 <%@ include file="/WEB-INF/common/nav.jsp" %>
 
 <div class="container">
-    <div class="page-title">供应商管理 <small>维护采购供货商信息</small></div>
+    <div class="page-title">供应商管理</div>
 
     <% if (msg != null) { %>
         <div class="alert alert-success"><%= esc(msg) %></div>
     <% } %>
 
-    <!-- 新增 / 修改表单 -->
     <div class="card">
         <div class="card-title" id="formTitle">新增供应商</div>
         <form action="${pageContext.request.contextPath}/supplier" method="post" id="supplierForm">
@@ -77,20 +76,19 @@
         </form>
     </div>
 
-    <!-- 供应商列表 -->
     <div class="card">
         <div class="card-title">
             <span>供应商列表（共 <%= supplierList.size() %> 家）</span>
             <form class="inline-form" action="${pageContext.request.contextPath}/supplier" method="get" style="margin:0;">
                 <input type="hidden" name="action" value="list">
-                <input type="text" name="keyword" value="<%= esc(keyword) %>" placeholder="按供应商名称搜索" style="width:200px;">
+                <input type="text" name="keyword" value="<%= esc(keyword) %>" placeholder="供应商名称" style="width:200px;">
                 <button type="submit" class="btn btn-primary btn-sm">搜索</button>
                 <a class="btn btn-sm" href="${pageContext.request.contextPath}/supplier?action=list">全部</a>
             </form>
         </div>
 
         <% if (supplierList.isEmpty()) { %>
-            <div class="empty">暂无供应商数据。</div>
+            <div class="empty">暂无供应商</div>
         <% } else { %>
             <table class="table">
                 <thead>

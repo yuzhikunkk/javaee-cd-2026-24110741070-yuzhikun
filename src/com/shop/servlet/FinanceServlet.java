@@ -156,7 +156,7 @@ public class FinanceServlet extends HttpServlet {
             ps.setString(4, remark);
             ps.executeUpdate();
         }
-        flash(request, "手动" + type + "记录添加成功");
+        flash(request, "添加成功");
         response.sendRedirect(request.getContextPath() + "/finance?action=list");
     }
 
