@@ -1,7 +1,7 @@
 package com.shop.entity;
 
 import java.math.BigDecimal;
-import java.util.Date;
+import java.time.LocalDateTime;
 
 /**
  * 商品档案
@@ -16,7 +16,7 @@ public class Goods {
     private BigDecimal salePrice;
     private Integer stock;
     private Integer warnStock;
-    private Date createTime;
+    private LocalDateTime createTime;
 
     /** 分类名称（关联查询字段） */
     private String categoryName;
@@ -94,11 +94,11 @@ public class Goods {
         this.warnStock = warnStock;
     }
 
-    public Date getCreateTime() {
+    public LocalDateTime getCreateTime() {
         return createTime;
     }
 
-    public void setCreateTime(Date createTime) {
+    public void setCreateTime(LocalDateTime createTime) {
         this.createTime = createTime;
     }
 

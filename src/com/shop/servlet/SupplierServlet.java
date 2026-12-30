@@ -16,6 +16,7 @@ import javax.servlet.http.HttpServletResponse;
 
 import com.shop.entity.Supplier;
 import com.shop.util.DBUtil;
+import com.shop.util.TransactionUtil;
 
 /**
  * 供应商管理：查询 / 新增 / 修改 / 删除
@@ -87,7 +88,7 @@ public class SupplierServlet extends HttpServlet {
                     s.setPhone(rs.getString("phone"));
                     s.setAddress(rs.getString("address"));
                     s.setRemark(rs.getString("remark"));
-                    s.setCreateTime(rs.getTimestamp("create_time"));
+                    s.setCreateTime(TransactionUtil.toLocalDateTime(rs.getTimestamp("create_time")));
                     supplierList.add(s);
                 }
             }

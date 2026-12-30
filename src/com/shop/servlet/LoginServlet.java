@@ -15,6 +15,7 @@ import javax.servlet.http.HttpSession;
 
 import com.shop.entity.User;
 import com.shop.util.DBUtil;
+import com.shop.util.TransactionUtil;
 
 /**
  * 登录 / 退出
@@ -69,7 +70,7 @@ public class LoginServlet extends HttpServlet {
                     user.setId(rs.getInt("id"));
                     user.setUsername(rs.getString("username"));
                     user.setRealName(rs.getString("real_name"));
-                    user.setCreateTime(rs.getTimestamp("create_time"));
+                    user.setCreateTime(TransactionUtil.toLocalDateTime(rs.getTimestamp("create_time")));
 
                     // 登录成功，保存用户到 session（不保存密码）
                     request.getSession().setAttribute("loginUser", user);

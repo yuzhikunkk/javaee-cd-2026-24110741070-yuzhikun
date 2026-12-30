@@ -23,6 +23,7 @@ import com.shop.entity.StockIn;
 import com.shop.entity.StockInItem;
 import com.shop.entity.Supplier;
 import com.shop.util.DBUtil;
+import com.shop.util.TransactionUtil;
 
 /**
  * 采购入库：新增入库单（主单 + 明细 + 增加库存 + 自动生成支出）、列表、明细
@@ -85,7 +86,7 @@ public class StockInServlet extends HttpServlet {
                 si.setInNo(rs.getString("in_no"));
                 si.setSupplierId((Integer) rs.getObject("supplier_id"));
                 si.setSupplierName(rs.getString("supplier_name"));
-                si.setInTime(rs.getTimestamp("in_time"));
+                si.setInTime(TransactionUtil.toLocalDateTime(rs.getTimestamp("in_time")));
                 si.setTotalAmount(rs.getBigDecimal("total_amount"));
                 si.setRemark(rs.getString("remark"));
                 si.setItemCount(rs.getInt("item_count"));
@@ -130,7 +131,7 @@ public class StockInServlet extends HttpServlet {
                         detail.setInNo(rs.getString("in_no"));
                         detail.setSupplierId((Integer) rs.getObject("supplier_id"));
                         detail.setSupplierName(rs.getString("supplier_name"));
-                        detail.setInTime(rs.getTimestamp("in_time"));
+                        detail.setInTime(TransactionUtil.toLocalDateTime(rs.getTimestamp("in_time")));
                         detail.setTotalAmount(rs.getBigDecimal("total_amount"));
                         detail.setRemark(rs.getString("remark"));
                     }
@@ -206,11 +207,9 @@ public class StockInServlet extends HttpServlet {
         }
 
         String inNo = "RK" + new SimpleDateFormat("yyyyMMddHHmmssSSS").format(new Date());
-        Connection conn = null;
+        final BigDecimal amount = totalAmount;
         try {
-            conn = DBUtil.getConnection();
-            conn.setAutoCommit(false);
-
+            TransactionUtil.execute(conn -> {
             // 1. 入库主单
             int stockInId;
             String mainSql = "INSERT INTO stock_in (in_no, supplier_id, in_time, total_amount, remark) "
@@ -218,7 +217,7 @@ public class StockInServlet extends HttpServlet {
             try (PreparedStatement ps = conn.prepareStatement(mainSql, Statement.RETURN_GENERATED_KEYS)) {
                 ps.setString(1, inNo);
                 ps.setInt(2, supplierId);
-                ps.setBigDecimal(3, totalAmount);
+                ps.setBigDecimal(3, amount);
                 ps.setString(4, remark);
                 ps.executeUpdate();
                 try (ResultSet keys = ps.getGeneratedKeys()) {
@@ -255,30 +254,19 @@ public class StockInServlet extends HttpServlet {
             String financeSql = "INSERT INTO finance (type, amount, source, biz_type, ref_id, remark, create_time) "
                     + "VALUES ('支出', ?, '自动', '采购入库', ?, ?, NOW())";
             try (PreparedStatement ps = conn.prepareStatement(financeSql)) {
-                ps.setBigDecimal(1, totalAmount);
+                ps.setBigDecimal(1, amount);
                 ps.setInt(2, stockInId);
                 ps.setString(3, "入库单 " + inNo + " 自动生成");
                 ps.executeUpdate();
             }
 
-            conn.commit();
+            return null;
+            });
             flash(request, "入库成功，单号：" + inNo);
             response.sendRedirect(request.getContextPath() + "/stockIn?action=list");
 
         } catch (Exception e) {
-            DBUtil.rollbackQuietly(conn);
             throw new ServletException("入库保存失败", e);
-        } finally {
-            if (conn != null) {
-                try {
-                    conn.setAutoCommit(true);
-                } catch (SQLException ignored) {
-                }
-                try {
-                    conn.close();
-                } catch (SQLException ignored) {
-                }
-            }
         }
     }
 

@@ -2,7 +2,7 @@ package com.shop.entity;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
-import java.util.Date;
+import java.time.LocalDateTime;
 import java.util.List;
 
 /**
@@ -18,7 +18,7 @@ public class StockOut {
     private Integer id;
     private String outNo;
     private String outType;
-    private Date outTime;
+    private LocalDateTime outTime;
     private BigDecimal totalAmount;
     private String remark;
 
@@ -51,11 +51,11 @@ public class StockOut {
         this.outType = outType;
     }
 
-    public Date getOutTime() {
+    public LocalDateTime getOutTime() {
         return outTime;
     }
 
-    public void setOutTime(Date outTime) {
+    public void setOutTime(LocalDateTime outTime) {
         this.outTime = outTime;
     }
 

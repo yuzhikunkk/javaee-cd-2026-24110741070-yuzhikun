@@ -1,5 +1,5 @@
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
-<%@ page import="java.util.*, java.text.SimpleDateFormat, com.shop.entity.StockIn, com.shop.entity.StockInItem" %>
+<%@ page import="java.util.*, java.time.format.DateTimeFormatter, com.shop.entity.StockIn, com.shop.entity.StockInItem" %>
 <%!
     private String esc(String s) {
         if (s == null) {
@@ -25,7 +25,7 @@
     if (msg != null) {
         session.removeAttribute("msg");
     }
-    SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm");
+    DateTimeFormatter sdf = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
 %>
 <!DOCTYPE html>
 <html>

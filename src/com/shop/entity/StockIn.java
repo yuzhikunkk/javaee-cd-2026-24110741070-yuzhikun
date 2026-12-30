@@ -2,7 +2,7 @@ package com.shop.entity;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
-import java.util.Date;
+import java.time.LocalDateTime;
 import java.util.List;
 
 /**
@@ -13,7 +13,7 @@ public class StockIn {
     private Integer id;
     private String inNo;
     private Integer supplierId;
-    private Date inTime;
+    private LocalDateTime inTime;
     private BigDecimal totalAmount;
     private String remark;
 
@@ -48,11 +48,11 @@ public class StockIn {
         this.supplierId = supplierId;
     }
 
-    public Date getInTime() {
+    public LocalDateTime getInTime() {
         return inTime;
     }
 
-    public void setInTime(Date inTime) {
+    public void setInTime(LocalDateTime inTime) {
         this.inTime = inTime;
     }
 

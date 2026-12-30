@@ -1,6 +1,6 @@
 package com.shop.entity;
 
-import java.util.Date;
+import java.time.LocalDateTime;
 
 /**
  * 商品分类
@@ -10,7 +10,7 @@ public class GoodsCategory {
     private Integer id;
     private String name;
     private String remark;
-    private Date createTime;
+    private LocalDateTime createTime;
 
     /** 该分类下的商品数量（关联统计，非表字段） */
     private Integer goodsCount;
@@ -39,11 +39,11 @@ public class GoodsCategory {
         this.remark = remark;
     }
 
-    public Date getCreateTime() {
+    public LocalDateTime getCreateTime() {
         return createTime;
     }
 
-    public void setCreateTime(Date createTime) {
+    public void setCreateTime(LocalDateTime createTime) {
         this.createTime = createTime;
     }
 

@@ -1,6 +1,6 @@
 package com.shop.entity;
 
-import java.util.Date;
+import java.time.LocalDateTime;
 
 /**
  * 供应商
@@ -13,7 +13,7 @@ public class Supplier {
     private String phone;
     private String address;
     private String remark;
-    private Date createTime;
+    private LocalDateTime createTime;
 
     public Integer getId() {
         return id;
@@ -63,11 +63,11 @@ public class Supplier {
         this.remark = remark;
     }
 
-    public Date getCreateTime() {
+    public LocalDateTime getCreateTime() {
         return createTime;
     }
 
-    public void setCreateTime(Date createTime) {
+    public void setCreateTime(LocalDateTime createTime) {
         this.createTime = createTime;
     }
 }

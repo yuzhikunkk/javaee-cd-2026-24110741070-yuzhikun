@@ -22,6 +22,7 @@ import com.shop.entity.Goods;
 import com.shop.entity.StockOut;
 import com.shop.entity.StockOutItem;
 import com.shop.util.DBUtil;
+import com.shop.util.TransactionUtil;
 
 /**
  * 出库管理：销售出库 / 报损出库
@@ -82,7 +83,7 @@ public class StockOutServlet extends HttpServlet {
                 so.setId(rs.getInt("id"));
                 so.setOutNo(rs.getString("out_no"));
                 so.setOutType(rs.getString("out_type"));
-                so.setOutTime(rs.getTimestamp("out_time"));
+                so.setOutTime(TransactionUtil.toLocalDateTime(rs.getTimestamp("out_time")));
                 so.setTotalAmount(rs.getBigDecimal("total_amount"));
                 so.setRemark(rs.getString("remark"));
                 so.setItemCount(rs.getInt("item_count"));
@@ -123,7 +124,7 @@ public class StockOutServlet extends HttpServlet {
                         detail.setId(rs.getInt("id"));
                         detail.setOutNo(rs.getString("out_no"));
                         detail.setOutType(rs.getString("out_type"));
-                        detail.setOutTime(rs.getTimestamp("out_time"));
+                        detail.setOutTime(TransactionUtil.toLocalDateTime(rs.getTimestamp("out_time")));
                         detail.setTotalAmount(rs.getBigDecimal("total_amount"));
                         detail.setRemark(rs.getString("remark"));
                     }
@@ -197,11 +198,10 @@ public class StockOutServlet extends HttpServlet {
         }
 
         String outNo = "CK" + new SimpleDateFormat("yyyyMMddHHmmssSSS").format(new Date());
-        Connection conn = null;
+        final BigDecimal amount = totalAmount;
+        final String type = outType;
         try {
-            conn = DBUtil.getConnection();
-            conn.setAutoCommit(false);
-
+            TransactionUtil.execute(conn -> {
             // 1. 校验库存并扣减（FOR UPDATE 防止并发超卖）
             String checkSql = "SELECT name, stock FROM goods WHERE id = ? FOR UPDATE";
             String stockSql = "UPDATE goods SET stock = stock - ? WHERE id = ?";
@@ -235,8 +235,8 @@ public class StockOutServlet extends HttpServlet {
                     + "VALUES (?, ?, NOW(), ?, ?)";
             try (PreparedStatement ps = conn.prepareStatement(mainSql, Statement.RETURN_GENERATED_KEYS)) {
                 ps.setString(1, outNo);
-                ps.setString(2, outType);
-                ps.setBigDecimal(3, totalAmount);
+                ps.setString(2, type);
+                ps.setBigDecimal(3, amount);
                 ps.setString(4, remark);
                 ps.executeUpdate();
                 try (ResultSet keys = ps.getGeneratedKeys()) {
@@ -263,39 +263,27 @@ public class StockOutServlet extends HttpServlet {
             }
 
             // 4. 销售出库自动生成收入（报损出库不产生收支）
-            if (StockOut.TYPE_SALE.equals(outType)) {
+            if (StockOut.TYPE_SALE.equals(type)) {
                 String financeSql = "INSERT INTO finance (type, amount, source, biz_type, ref_id, remark, create_time) "
                         + "VALUES ('收入', ?, '自动', '销售出库', ?, ?, NOW())";
                 try (PreparedStatement ps = conn.prepareStatement(financeSql)) {
-                    ps.setBigDecimal(1, totalAmount);
+                    ps.setBigDecimal(1, amount);
                     ps.setInt(2, stockOutId);
                     ps.setString(3, "出库单 " + outNo + " 自动生成");
                     ps.executeUpdate();
                 }
             }
 
-            conn.commit();
+            return null;
+            });
             flash(request, "出库成功，单号：" + outNo);
             response.sendRedirect(request.getContextPath() + "/stockOut?action=list");
 
         } catch (IllegalStateException e) {
-            DBUtil.rollbackQuietly(conn);
             flash(request, e.getMessage());
             response.sendRedirect(request.getContextPath() + "/stockOut?action=toAdd");
         } catch (Exception e) {
-            DBUtil.rollbackQuietly(conn);
             throw new ServletException("出库保存失败", e);
-        } finally {
-            if (conn != null) {
-                try {
-                    conn.setAutoCommit(true);
-                } catch (SQLException ignored) {
-                }
-                try {
-                    conn.close();
-                } catch (SQLException ignored) {
-                }
-            }
         }
     }
 

@@ -18,6 +18,7 @@ import javax.servlet.http.HttpServletResponse;
 
 import com.shop.entity.Finance;
 import com.shop.util.DBUtil;
+import com.shop.util.TransactionUtil;
 
 /**
  * 收支记账：
@@ -102,7 +103,7 @@ public class FinanceServlet extends HttpServlet {
                     f.setBizType(rs.getString("biz_type"));
                     f.setRefId((Integer) rs.getObject("ref_id"));
                     f.setRemark(rs.getString("remark"));
-                    f.setCreateTime(rs.getTimestamp("create_time"));
+                    f.setCreateTime(TransactionUtil.toLocalDateTime(rs.getTimestamp("create_time")));
                     financeList.add(f);
 
                     if (Finance.TYPE_INCOME.equals(f.getType())) {

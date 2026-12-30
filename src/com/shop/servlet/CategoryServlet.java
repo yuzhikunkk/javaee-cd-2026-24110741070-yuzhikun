@@ -16,6 +16,7 @@ import javax.servlet.http.HttpServletResponse;
 
 import com.shop.entity.GoodsCategory;
 import com.shop.util.DBUtil;
+import com.shop.util.TransactionUtil;
 
 /**
  * 商品分类管理：查询 / 新增 / 修改 / 删除
@@ -76,7 +77,7 @@ public class CategoryServlet extends HttpServlet {
                 c.setId(rs.getInt("id"));
                 c.setName(rs.getString("name"));
                 c.setRemark(rs.getString("remark"));
-                c.setCreateTime(rs.getTimestamp("create_time"));
+                c.setCreateTime(TransactionUtil.toLocalDateTime(rs.getTimestamp("create_time")));
                 c.setGoodsCount(rs.getInt("goods_count"));
                 categoryList.add(c);
             }

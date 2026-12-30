@@ -1,7 +1,7 @@
 package com.shop.entity;
 
 import java.math.BigDecimal;
-import java.util.Date;
+import java.time.LocalDateTime;
 
 /**
  * 收支流水
@@ -25,7 +25,7 @@ public class Finance {
     private String bizType;
     private Integer refId;
     private String remark;
-    private Date createTime;
+    private LocalDateTime createTime;
 
     public Integer getId() {
         return id;
@@ -83,11 +83,11 @@ public class Finance {
         this.remark = remark;
     }
 
-    public Date getCreateTime() {
+    public LocalDateTime getCreateTime() {
         return createTime;
     }
 
-    public void setCreateTime(Date createTime) {
+    public void setCreateTime(LocalDateTime createTime) {
         this.createTime = createTime;
     }
 }

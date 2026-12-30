@@ -18,6 +18,7 @@ import javax.servlet.http.HttpServletResponse;
 import com.shop.entity.Goods;
 import com.shop.entity.GoodsCategory;
 import com.shop.util.DBUtil;
+import com.shop.util.TransactionUtil;
 
 /**
  * 商品档案管理：分页模糊查询 / 新增 / 修改 / 删除
@@ -138,7 +139,7 @@ public class GoodsServlet extends HttpServlet {
                         g.setSalePrice(rs.getBigDecimal("sale_price"));
                         g.setStock(rs.getInt("stock"));
                         g.setWarnStock(rs.getInt("warn_stock"));
-                        g.setCreateTime(rs.getTimestamp("create_time"));
+                        g.setCreateTime(TransactionUtil.toLocalDateTime(rs.getTimestamp("create_time")));
                         g.setCategoryName(rs.getString("category_name"));
                         goodsList.add(g);
                     }

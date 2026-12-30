@@ -1,6 +1,6 @@
 package com.shop.entity;
 
-import java.util.Date;
+import java.time.LocalDateTime;
 
 /**
  * 系统用户
@@ -11,7 +11,7 @@ public class User {
     private String username;
     private String password;
     private String realName;
-    private Date createTime;
+    private LocalDateTime createTime;
 
     public Integer getId() {
         return id;
@@ -45,11 +45,11 @@ public class User {
         this.realName = realName;
     }
 
-    public Date getCreateTime() {
+    public LocalDateTime getCreateTime() {
         return createTime;
     }
 
-    public void setCreateTime(Date createTime) {
+    public void setCreateTime(LocalDateTime createTime) {
         this.createTime = createTime;
     }
 }
