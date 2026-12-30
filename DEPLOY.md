@@ -4,9 +4,9 @@
 
 ## 一、环境版本
 
-- JDK 8（验证命令：`java -version`）
-- Apache Tomcat 9（验证：启动日志出现 `Server startup in ... ms`）
-- MySQL 8（验证命令：`mysql --version`）
+- JDK 8（验证版本 `1.8.0_504`；验证命令：`java -version`）
+- Apache Tomcat 9.0.122（课程实测版本，Tomcat 9.x 均可；验证：启动日志出现 `Server startup in ... ms`）
+- MySQL 8.4.9（验证命令：`mysql --version`）
 - 浏览器：Chrome 或 Edge，用于非 IDE 访问验证
 
 ## 二、准备数据库
