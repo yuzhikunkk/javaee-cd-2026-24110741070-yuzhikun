@@ -1,4 +1,13 @@
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" isErrorPage="true" %>
+<%!
+    private String esc(String s) {
+        if (s == null) {
+            return "";
+        }
+        return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+                .replace("\"", "&quot;").replace("'", "&#39;");
+    }
+%>
 <!DOCTYPE html>
 <html>
 <head>
@@ -20,7 +29,7 @@
                     detail = statusCode == null ? "页面不存在或请求出错。" : "资源不存在（HTTP " + statusCode + "）。";
                 }
             %>
-            <%= detail %>
+            <%= esc(detail) %>
         </p>
         <a class="btn btn-primary" href="${pageContext.request.contextPath}/index.jsp">返回首页</a>
     </div>

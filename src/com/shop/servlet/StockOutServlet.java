@@ -192,6 +192,17 @@ public class StockOutServlet extends HttpServlet {
             return;
         }
 
+        // 销售出库会生成等额收入流水，先在事务开始前校验单价合法，避免 0 元或负数收入
+        if (StockOut.TYPE_SALE.equals(outType)) {
+            for (StockOutItem item : items) {
+                if (item.getPrice() == null || item.getPrice().compareTo(BigDecimal.ZERO) <= 0) {
+                    flash(request, "销售出库单价必须大于 0");
+                    response.sendRedirect(request.getContextPath() + "/stockOut?action=toAdd");
+                    return;
+                }
+            }
+        }
+
         BigDecimal totalAmount = BigDecimal.ZERO;
         for (StockOutItem item : items) {
             totalAmount = totalAmount.add(item.getAmount());

@@ -1,4 +1,13 @@
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<%!
+    private String esc(String s) {
+        if (s == null) {
+            return "";
+        }
+        return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+                .replace("\"", "&quot;").replace("'", "&#39;");
+    }
+%>
 <%
     if (session.getAttribute("loginUser") != null) {
         response.sendRedirect(request.getContextPath() + "/index.jsp");
@@ -34,13 +43,13 @@
         <div class="auth-right">
             <h2>登录系统</h2>
             <% if (msg != null) { %>
-                <div class="alert <%= ("已退出登录".equals(msg)) ? "alert-success" : "alert-error" %>"><%= msg %></div>
+                <div class="alert <%= ("已退出登录".equals(msg)) ? "alert-success" : "alert-error" %>"><%= esc(msg) %></div>
             <% } %>
 
             <form action="${pageContext.request.contextPath}/login" method="post">
                 <div class="form-group">
                     <label>登录账号</label>
-                    <input type="text" name="username" value="<%= username == null ? "" : username %>"
+                    <input type="text" name="username" value="<%= username == null ? "" : esc(username) %>"
                            required autofocus>
                 </div>
                 <div class="form-group">

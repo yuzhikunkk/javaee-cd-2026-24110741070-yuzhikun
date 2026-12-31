@@ -1,5 +1,14 @@
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ page import="java.util.*, java.math.BigDecimal, java.sql.*, java.text.SimpleDateFormat, com.shop.util.DBUtil" %>
+<%!
+    private String esc(String s) {
+        if (s == null) {
+            return "";
+        }
+        return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+                .replace("\"", "&quot;").replace("'", "&#39;");
+    }
+%>
 <%
     com.shop.entity.User currentUser = (com.shop.entity.User) session.getAttribute("loginUser");
 
@@ -124,11 +133,11 @@
 <div class="container">
 
     <% if (request.getAttribute("dbError") != null) { %>
-        <div class="alert alert-error">数据库连接异常：<%= request.getAttribute("dbError") %></div>
+        <div class="alert alert-error">数据库连接异常：<%= esc(String.valueOf(request.getAttribute("dbError"))) %></div>
     <% } %>
 
     <div class="hero">
-        <h2><%= greeting %>，<%= userName %></h2>
+        <h2><%= greeting %>，<%= esc(userName) %></h2>
         <div class="hero-tags">
             <span class="hero-tag">商品 <b><%= goodsCount %></b> 款</span>
             <span class="hero-tag">供应商 <b><%= supplierCount %></b> 家</span>
@@ -244,9 +253,9 @@
                         <tbody>
                         <% for (Map<String, Object> row : warnGoods) { %>
                             <tr class="warn-row">
-                                <td><b><%= row.get("name") %></b></td>
-                                <td><%= row.get("categoryName") == null ? "未分类" : row.get("categoryName") %></td>
-                                <td class="muted"><%= row.get("spec") == null ? "-" : row.get("spec") %></td>
+                                <td><b><%= esc(String.valueOf(row.get("name"))) %></b></td>
+                                <td><%= row.get("categoryName") == null ? "未分类" : esc(String.valueOf(row.get("categoryName"))) %></td>
+                                <td class="muted"><%= row.get("spec") == null ? "-" : esc(String.valueOf(row.get("spec"))) %></td>
                                 <td class="num"><span class="warn-text"><%= row.get("stock") %></span></td>
                                 <td class="num"><%= row.get("warnStock") %></td>
                             </tr>
@@ -303,9 +312,9 @@
                             <div class="recent-item">
                                 <span class="recent-dot <%= isIncome ? "in" : "out" %>"></span>
                                 <div class="recent-main">
-                                    <div class="t"><%= row.get("bizType") == null ? "其他" : row.get("bizType") %></div>
+                                    <div class="t"><%= row.get("bizType") == null ? "其他" : esc(String.valueOf(row.get("bizType"))) %></div>
                                     <div class="s">
-                                        <%= row.get("source") %>
+                                        <%= esc(String.valueOf(row.get("source"))) %>
                                         · <%= row.get("createTime") == null ? "-" : flowSdf.format((java.util.Date) row.get("createTime")) %>
                                     </div>
                                 </div>

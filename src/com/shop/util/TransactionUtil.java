@@ -27,6 +27,8 @@ public final class TransactionUtil {
     public static <T> T execute(Work<T> work) throws Exception {
         Connection conn = DBUtil.getConnection();
         try {
+            // 显式声明读已提交，避免依赖 MySQL 默认隔离级别
+            conn.setTransactionIsolation(Connection.TRANSACTION_READ_COMMITTED);
             conn.setAutoCommit(false);
             T result = work.execute(conn);
             conn.commit();

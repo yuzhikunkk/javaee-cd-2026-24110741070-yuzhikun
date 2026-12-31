@@ -39,10 +39,12 @@ public class DBUtil {
     }
 
     /**
-     * 获取数据库连接
+     * 获取数据库连接，显式声明读已提交隔离级别，避免依赖 MySQL 默认级别。
      */
     public static Connection getConnection() throws SQLException {
-        return DriverManager.getConnection(URL, USERNAME, PASSWORD);
+        Connection conn = DriverManager.getConnection(URL, USERNAME, PASSWORD);
+        conn.setTransactionIsolation(Connection.TRANSACTION_READ_COMMITTED);
+        return conn;
     }
 
     /**

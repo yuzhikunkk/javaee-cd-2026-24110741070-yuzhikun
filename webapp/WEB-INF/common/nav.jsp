@@ -124,10 +124,10 @@
         </nav>
 
         <div class="sidebar-user">
-            <div class="avatar"><%= navInitial %></div>
+            <div class="avatar"><%= esc(navInitial) %></div>
             <div class="info">
-                <div class="name"><%= navName %></div>
-                <div class="role"><%= navAccount %></div>
+                <div class="name"><%= esc(navName) %></div>
+                <div class="role"><%= esc(navAccount) %></div>
             </div>
             <a class="logout-btn" href="<%= ctxPath %>/logout" title="退出登录">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -168,7 +168,7 @@
                         <circle cx="12" cy="8" r="3.6"/>
                         <path d="M4.5 21a7.5 7.5 0 0 1 15 0"/>
                     </svg>
-                    <%= navName %>
+                    <%= esc(navName) %>
                 </span>
             </div>
         </header>
